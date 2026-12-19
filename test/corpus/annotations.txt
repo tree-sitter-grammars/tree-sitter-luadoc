@@ -410,6 +410,89 @@ Test a Continuation
     (comment)))
 
 =========================
+Test a Param with Commented Continuations
+=========================
+
+@param mode string
+| "'immediate'" # now
+| "'async'" # later
+
+---
+
+(documentation
+  (param_annotation
+    (identifier)
+    (union_type
+      (builtin_type)
+      (literal_type))
+    (comment)
+    (continuation
+      (literal_type)
+      (comment))))
+
+=========================
+Test an Alias with Commented Continuations
+=========================
+
+@alias DeviceSide
+| '"left"' # left side
+| '"right"' # right side
+| nil
+
+---
+
+(documentation
+  (alias_annotation
+    (identifier)
+    (continuation
+      (literal_type)
+      (comment))
+    (continuation
+      (literal_type)
+      (comment))
+    (continuation
+      (builtin_type))))
+
+=========================
+Test a Pipe in an At Comment
+=========================
+
+@param x string @info | 详情
+
+---
+
+(documentation
+  (param_annotation
+    (identifier)
+    (builtin_type)
+    (at_comment
+      (identifier)
+      (comment))))
+
+=========================
+Test a Continuation after an At Comment
+=========================
+
+@alias Flag "aa" | "bb" @note
+| nil @info | text
+
+---
+
+(documentation
+  (alias_annotation
+    (identifier)
+    (union_type
+      (literal_type)
+      (literal_type))
+    (at_comment
+      (identifier))
+    (continuation
+      (builtin_type)
+      (at_comment
+        (identifier)
+        (comment)))))
+
+=========================
 Test a Custom Type
 =========================
 
