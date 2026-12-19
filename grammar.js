@@ -68,22 +68,29 @@ export default grammar({
       '@param',
       choice($.identifier, '...'),
       optional('?'),
-      $.type,
-      optional(choice($.at_comment, $.comment)),
+      $._type_with_continuations,
     ),
 
     alias_annotation: $ => seq(
       '@alias',
       $.identifier,
-      $.type,
-      optional(choice($.at_comment, $.comment)),
+      $._type_with_continuations,
     ),
 
-    continuation: $ => seq(
+    _type_with_continuations: $ => choice(
+      // Without a comment, the next pipe is already part of the union type.
+      seq(
+        $.type,
+        optional(seq(choice($.at_comment, $.comment), repeat($.continuation))),
+      ),
+      repeat1($.continuation),
+    ),
+
+    continuation: $ => prec.right(seq(
       '|',
       $.type,
       optional(choice($.at_comment, $.comment)),
-    ),
+    )),
 
     return_annotation: $ => seq(
       '@return',
@@ -215,7 +222,15 @@ export default grammar({
       optional($.comment),
     ),
 
-    at_comment: $ => seq('@', $.identifier, optional($.comment)),
+    at_comment: $ => seq(
+      '@',
+      $.identifier,
+      optional(choice(
+        // A pipe after the tag on the same line is still comment text.
+        alias(token.immediate(prec(1, /[^\r\n]+/)), $.comment),
+        $.comment,
+      )),
+    ),
 
     comment: _ => token(prec(-1, /[^\r\n]+/)),
 

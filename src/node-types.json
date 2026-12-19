@@ -78,6 +78,10 @@
           "named": true
         },
         {
+          "type": "continuation",
+          "named": true
+        },
+        {
           "type": "type",
           "named": true
         }
@@ -732,6 +736,10 @@
         },
         {
           "type": "comment",
+          "named": true
+        },
+        {
+          "type": "continuation",
           "named": true
         },
         {
