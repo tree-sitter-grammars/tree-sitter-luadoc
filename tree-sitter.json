@@ -25,8 +25,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-luadoc.git",
-      "funding": ""
+      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-luadoc"
     }
   },
   "bindings": {
